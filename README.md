@@ -8,7 +8,7 @@
 
 # CPU Scheduling Simulator
 
-Compare six CPU scheduling modes with this Java console program. Enter your own processes or generate them randomly, then use the Gantt chart and timing results to see who runs next and how long each process waits.
+Compare six CPU scheduling modes with this Java console program. Enter your own processes or generate them randomly, then use the Gantt chart and timing results to see who runs next, how long each process waits, and how much of the schedule keeps the CPU busy.
 
 <p align="center">
   <a href="SOURCE.md">Source guide</a> ·
@@ -186,7 +186,7 @@ flowchart TD
     labels["Both formats use label() for Idle or Pn<br/>and startTime() for 0 or the previous end time"]:::chart
     results["Main.printResults() loops through the processes"]:::main
     timing["CpuProcess.turnaround() = completion − arrival<br/>CpuProcess.waiting() = turnaround − burst"]:::process
-    totals["Print each row, column totals, and average<br/>turnaround and waiting times"]:::main
+    totals["Print process rows, totals, average turnaround and waiting times,<br/>and CPU utilization = total burst ÷ final completion × 100"]:::main
     again{"Main.runAgain()<br/>Retry answers other than Y or N"}:::main
     repeat(["Start the next simulation<br/>Return to the process count prompt"]):::main
     exit(["Exit on N or end of input<br/>End of input also exits during setup"]):::main
@@ -219,7 +219,7 @@ flowchart TD
 
 | Class | Role |
 | --- | --- |
-| [`Main`](SOURCE.md#main) | Reads your choices, starts the schedule, and prints the results. |
+| [`Main`](SOURCE.md#main) | Reads your choices, starts the schedule, and prints process totals, averages, and CPU utilization. |
 | [`CpuProcess`](src/main/java/com/mycompany/cpuschedulerport/CpuProcess.java) | Stores process data and calculates turnaround and waiting times. |
 | [`CpuScheduler`](SOURCE.md#cpuscheduler) | Chooses which process runs, advances the clock, and records when processes finish. |
 | [`GanttChart`](src/main/java/com/mycompany/cpuschedulerport/GanttChart.java) | Records and displays CPU intervals, including idle time. |

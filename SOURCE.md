@@ -55,7 +55,7 @@ The simulation models one CPU with one burst per process. All times are simulate
 
 ### Results and repeat runs
 
-[`printResults()`](src/main/java/com/mycompany/cpuschedulerport/Main.java#L186-L228) walks the original array and prints arrival, burst, completion, turnaround, and waiting time for each process. It includes a Priority column only in Priority modes. While printing, it adds up the columns and then divides the turnaround and waiting totals by the process count using floating-point arithmetic. Both averages are displayed to two decimal places. The total in the completion column is the sum of all individual completion timestamps. The end of the schedule is the last time shown in the chart.
+[`printResults()`](src/main/java/com/mycompany/cpuschedulerport/Main.java#L186-L245) walks the original array and prints arrival, burst, completion, turnaround, and waiting time for each process. It includes a Priority column only in Priority modes. While printing, it adds up the columns and then divides the turnaround and waiting totals by the process count using floating-point arithmetic. Both averages are displayed to two decimal places. CPU utilization is calculated as total burst time divided by the final completion time, multiplied by 100. The denominator is the full elapsed schedule from time zero, so idle intervals are included. The total in the completion column is the sum of all individual completion timestamps.
 
 [`runAgain()`](src/main/java/com/mycompany/cpuschedulerport/Main.java#L172-L184) accepts trimmed, case-insensitive `Y` or `N`. A yes starts another iteration with a fresh process array and a new chart. A no or end of input exits.
 
@@ -174,6 +174,8 @@ P2 turns around in `5 - 1 = 4 ms` and waits for `4 - 3 = 1 ms`. Its only wait is
 | Total | 18 | 15 | 5 |
 | Average | | 5.00 | 1.67 |
 
+The total burst time is 10 ms and the final completion time is 10 ms, so CPU utilization is `10 ÷ 10 × 100 = 100.00%`.
+
 ### Round Robin trace
 
 Select a count of `3`, algorithm `3` (Round Robin), and input mode `1` (manual). Enter a quantum of `2` ms, followed by the same arrivals and bursts. The queue entries below are shown front to back after each turn and before the next dispatch.
@@ -187,10 +189,10 @@ Select a count of `3`, algorithm `3` (Round Robin), and input mode `1` (manual).
 | 7–8 ms | P2 finishes after its last millisecond. | P1 |
 | 8–10 ms | P1 finishes after its last 2 ms. | Empty |
 
-P1, P2, and P3 finish at 10, 8, and 5 ms. Their waiting times are 4, 4, and 2 ms. The average turnaround is 6.67 ms and the average waiting time is 3.33 ms. The total CPU time is still 10 ms because both runs execute the same bursts with no idle time.
+P1, P2, and P3 finish at 10, 8, and 5 ms. Their waiting times are 4, 4, and 2 ms. The average turnaround is 6.67 ms and the average waiting time is 3.33 ms. CPU utilization is 100.00% because all 10 ms of elapsed time is busy time.
 
 ### Idle gaps and equal ranks
 
-- **Initial and later idle gaps.** Give P1 an arrival of 2 ms and a burst of 2 ms, and P2 an arrival of 6 ms and a burst of 1 ms. FCFS and Round Robin with a quantum of 2 ms both record `Idle 0–2`, `P1 2–4`, `Idle 4–6`, and `P2 6–7`. Both processes have zero waiting time because they execute as soon as they arrive.
+- **Initial and later idle gaps.** Give P1 an arrival of 2 ms and a burst of 2 ms, and P2 an arrival of 6 ms and a burst of 1 ms. FCFS and Round Robin with a quantum of 2 ms both record `Idle 0–2`, `P1 2–4`, `Idle 4–6`, and `P2 6–7`. Both processes have zero waiting time because they execute as soon as they arrive. CPU utilization is `3 ÷ 7 × 100 = 42.86%` because the schedule includes 4 ms of idle time.
 - **Simultaneous arrivals.** In FCFS, two processes with arrival 0 are ordered by ID. With one millisecond of work each, the chart shows P1 from 0 to 1 ms, then P2 from 1 to 2 ms.
 - **Equal rank during preemption.** In preemptive Priority, let P1 arrive at 1 ms with burst 1 and priority 3. Let P2 arrive at 0 ms with burst 4 and priority 3. At 1 ms P1 has the lower ID, but the two jobs have equal priority, so P2 keeps the CPU and finishes at 4 ms. P1 then runs from 4 to 5 ms.

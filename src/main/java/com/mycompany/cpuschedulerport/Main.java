@@ -213,6 +213,7 @@ public class Main {
         int totalTurnaround = 0;
         int totalWaiting = 0;
         int totalPriority = 0;
+        int lastCompletion = 0;
         for (CpuProcess process : processes) {
             int turnaround = process.turnaround();
             int waiting = process.waiting();
@@ -227,6 +228,7 @@ public class Main {
             totalTurnaround += turnaround;
             totalWaiting += waiting;
             totalPriority += process.priority;
+            lastCompletion = Math.max(lastCompletion, process.completion);
         }
 
         System.out.printf("%s\n", "_".repeat(header.length()));
@@ -239,5 +241,7 @@ public class Main {
                           (double) totalTurnaround / processes.length);
         System.out.printf(Locale.ROOT, "Average waiting time = %.2f ms\n",
                           (double) totalWaiting / processes.length);
+        System.out.printf(Locale.ROOT, "CPU utilization = %.2f%%\n",
+                          100.0 * totalBurst / lastCompletion);
     }
 }
